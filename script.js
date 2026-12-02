@@ -1,7 +1,7 @@
 const gameBoard = (() => {
-    let board = [['', '', ''],
-                 ['', '', ''],
-                 ['', '', '']];
+    let board = [[' ', ' ', ' '],
+                 [' ', ' ', ' '],
+                 [' ', ' ', ' ']];
     
     const mark = function(val, i, j) {
         board[i][j] = val;
@@ -13,9 +13,9 @@ const gameBoard = (() => {
     }
 
     const clearBoard = function() {
-        board = [['', '', ''],
-                 ['', '', ''],
-                 ['', '', '']];
+        board = [[' ', ' ', ' '],
+                 [' ', ' ', ' '],
+                 [' ', ' ', ' ']];
     }
 
     return {mark, getBoard, clearBoard};
@@ -25,7 +25,7 @@ const createPlayer = (name, sign) => {
     let row = [0, 0, 0], col = [0, 0, 0], dia = [0, 0];
 
     const addMark = (i, j) => {
-        if(i >= 0 && j >= 0 && i <= 2 && j <= 2 && gameBoard.getBoard()[i][j] === '') {
+        if(i >= 0 && j >= 0 && i <= 2 && j <= 2 && gameBoard.getBoard()[i][j] === ' ') {
             row[i]++; col[j]++; if(i == j) dia[0]++; if(i + j == 2) dia[1]++;
             gameBoard.mark(sign, i, j);
             return true;
@@ -96,6 +96,6 @@ const playGame = (() => {
     }
 });
 
-playGame();
+playGame(); 
 
 
