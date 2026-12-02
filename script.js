@@ -21,6 +21,7 @@ const gameBoard = (() => {
     return {mark, getBoard, clearBoard};
 })();
 
+
 const createPlayer = (name, sign) => {
     let row = [0, 0, 0], col = [0, 0, 0], dia = [0, 0];
 
@@ -46,56 +47,28 @@ const createPlayer = (name, sign) => {
 }
 
 const playGame = (() => {
-    const player1 = prompt("Player 1:");
+    const player1 = prompt("Name of Player 1:");
     const p1 = createPlayer(player1, 'O');
-    const player2 = prompt("Player 2:")
+    const player2 = prompt("Name of Player 2:")
     const p2 = createPlayer(player2, 'X');
     let turns = 0;
 
     const restart = () => {
-            console.log("restarting...")
             turns = 0;
             p1.clearScore();
             p2.clearScore();
             gameBoard.clearBoard();
         }
-
-    while(1) {
-        const mark = prompt(`${turns & 1 ? "Player2" : "Player1"}'s turn: `);
-
-        if(mark === "R") {
-            restart();
-            continue;
-        }
-
-        let [i, j] = mark.trim().split(" ");
-        i = Number(i); j = Number(j);
+    
+    const playMove = (i, j) => {
         if(turns & 1 ? p2.addMark(i, j) : p1.addMark(i, j)) {
             turns++;
-
-            const board = gameBoard.getBoard();
-            console.log(`[${board[0][0]} ${board[0][1]} ${board[0][2]}]
-[${board[1][0]} ${board[1][1]} ${board[1][2]}]
-[${board[2][0]} ${board[2][1]} ${board[2][2]}]`);
-
-            if(turns >= 5) {
-                if(turns & 1 ? p1.checkIfWon(i, j) : p2.checkIfWon(i, j)) {
-                    const playerWon = (turns & 1 ? player1 : player2);
-                    console.log(`${playerWon} won the game!`)
-                    restart();
-                    continue;
-                }
-                
-                else if(turns === 9) {
-                    console.log("Game ends in a draw!");
-                    restart();
-                    continue;
-                }
-            }
         }
     }
-});
 
-playGame(); 
+    return {turns, playMove, restart};
+})();
+
+
 
 
